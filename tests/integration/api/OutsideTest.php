@@ -2,7 +2,9 @@
 
 namespace ErnestDefoe\Hangout\Tests\integration\api;
 
+use Flarum\Extend;
 use Flarum\Locale\LocaleManager;
+use Flarum\Messages\DialogMessage;
 use Flarum\Messages\DialogMessageThrottler;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
@@ -123,6 +125,28 @@ class OutsideTest extends TestCase
         DialogMessageThrottler::$timeout = 0;
         $this->assertSame(200, $this->tell(2, 'reply great')[0]);
         $this->assertCount(3, $this->dialogMessages());
+    }
+
+    #[Test]
+    public function a_disappearing_answer_is_not_copied_into_the_hangout(): void
+    {
+        // ernestdefoe/mayfly marks a disappearing message with a `mayflyExpiry` relation before core's
+        // Created event; any relation stands in for it here, so every message counts as disappearing.
+        $this->extend((new Extend\Model(DialogMessage::class))
+            ->relationship('mayflyExpiry', fn (DialogMessage $message) => $message->belongsTo(User::class, 'user_id')));
+        $this->prepare('flarum-messages');
+        $head = $this->api('GET', '/api/hangout', 2)[1]['head'];
+        $this->assertSame(200, $this->tell(2, 'tell Dana = the gate code?')[0]);
+        $dialog = $this->dialogMessages()[0]->dialog_id;
+
+        [$status] = $this->api('POST', '/api/dialog-messages', 3, ['data' => ['type' => 'dialog-messages',
+            'attributes' => ['content' => '4471, it goes in an hour'],
+            'relationships' => ['dialog' => ['data' => ['type' => 'dialogs', 'id' => (string) $dialog]]]]]);
+        $this->assertSame(201, $status);
+
+        $events = $this->api('GET', '/api/hangout/poll', 2, [], ['since' => (string) $head])[1]['e'];
+        $this->assertSame([], array_values(array_filter($events, fn ($e) => ($e['d']['via'] ?? null) === 'messages')));
+        $this->assertSame(0, $this->db()->table('hangout_events')->where(fn ($q) => $q->where('body', 'like', '%4471%')->orWhere('data', 'like', '%4471%'))->count());
     }
 
     #[Test]

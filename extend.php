@@ -82,6 +82,11 @@ return [
         })
         ->listen('Flarum\\Messages\\DialogMessage\\Event\\Created', function ($event) {
             $message = $event->message;
+            // A disappearing message (ernestdefoe/mayfly) is not copied into the world's history: Mayfly writes
+            // its timer before this event, and the relation exists only while Mayfly is enabled.
+            if ($message->isRelation('mayflyExpiry') && $message->getRelationValue('mayflyExpiry')) {
+                return;
+            }
             if ($message->user_id) {
                 resolve(Outside::class)->relay('messages', (int) $message->dialog_id, (int) $message->user_id, (string) $message->content);
             }
