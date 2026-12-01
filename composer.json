@@ -38,6 +38,9 @@
         "php": "^8.3",
         "flarum/core": "^2.0"
     },
+    "conflict": {
+        "ernestdefoe/parley": "<1.11.2"
+    },
     "autoload": {
         "psr-4": {
             "ErnestDefoe\\Hangout\\": "src/"

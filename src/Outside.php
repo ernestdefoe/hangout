@@ -64,7 +64,7 @@ final class Outside
     public function available(string $target): bool
     {
         return match ($target) {
-            'parley' => $this->extensions->isEnabled('ernestdefoe-parley') && class_exists('Ernestdefoe\\Parley\\Conversations'),
+            'parley' => $this->extensions->isEnabled('ernestdefoe-parley') && class_exists('ErnestDefoe\\Parley\\Conversations'),
             // ramon/chat hands its "Send message" to Messages when that is on and set so: we follow it.
             'chat' => $this->extensions->isEnabled('ramon-chat') && class_exists('Ramon\\Chat\\Channel')
                 && ! ($this->extensions->isEnabled('flarum-messages') && ($this->settings->get('ramon-chat.direct_messages_provider') ?? 'messages') === 'messages'),
@@ -163,7 +163,7 @@ final class Outside
     /** Parley's own service: its gate refuses blocked people, closed inboxes and the unconfirmed. */
     private function parley(User $from, User $to, string $body): int
     {
-        $conversations = $this->container->make('Ernestdefoe\\Parley\\Conversations');
+        $conversations = $this->container->make('ErnestDefoe\\Parley\\Conversations');
         $conversation = $conversations->pair($from, $to);
         $conversations->send($conversation, $from, 'text', $body);
 
