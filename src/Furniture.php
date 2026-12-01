@@ -10,7 +10,7 @@ namespace ErnestDefoe\Hangout;
 final class Furniture
 {
     /**
-     * kind => [w, h, solid, wall, light radius in tiles (0 = none), light colour, seat, rows kept clear in front]
+     * kind => [w, h, solid, wall, light radius in tiles (0 = none), light colour, seat, rows kept clear in front].
      *
      * The last is for low, wide pieces (the fountain): someone standing right in
      * front would seem to stand in it, since a person is taller than a tile.

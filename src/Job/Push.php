@@ -26,6 +26,7 @@ class Push extends AbstractJob
         if (! class_exists(\Pusher\Pusher::class) || ! $container->bound(\Pusher\Pusher::class)) {
             return;
         }
+
         try {
             $pusher = $container->make(\Pusher\Pusher::class);
             foreach (array_chunk($this->userIds, 100) as $chunk) {

@@ -1,6 +1,5 @@
 <?php
 
-use Flarum\Database\Migration;
 use Illuminate\Database\Schema\Builder;
 
 // TCZ's chat channels: members join them, and they follow you from room to room.

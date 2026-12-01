@@ -83,6 +83,7 @@ final class Outside
             return false;
         }
         $body = $this->body($from, $kind, $text);
+
         try {
             $thread = match ($target) {
                 'parley' => $this->parley($from, $to, $body),

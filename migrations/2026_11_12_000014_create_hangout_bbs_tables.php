@@ -1,6 +1,5 @@
 <?php
 
-use Flarum\Database\Migration;
 use Illuminate\Database\Schema\Builder;
 
 // TCZ's BBS, as the notice board in the Lobby: topics, and short notes in each.

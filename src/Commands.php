@@ -460,6 +460,7 @@ final class Commands
                 return;
             }
         }
+
         throw new HangoutException('nothing_to_reply', 404);
     }
 
@@ -545,6 +546,7 @@ final class Commands
                 return;
             }
         }
+
         throw new HangoutException('no_exit', 404, ['name' => trim($args)]);
     }
 

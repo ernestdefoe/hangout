@@ -13,7 +13,7 @@ use Psr\Http\Message\ServerRequestInterface;
  * POST /api/hangout/act: doing something.
  *   {line: "say hello"}  any command, as typed or sent by a button
  *   {walk: [x, y]}       walk to a floor tile (sent once); answers where they ended up
- *   {exit: id}           go through a door
+ *   {exit: id}           go through a door.
  */
 class ActController extends Controller
 {

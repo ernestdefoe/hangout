@@ -1,6 +1,5 @@
 <?php
 
-use Flarum\Database\Migration;
 use Illuminate\Database\Schema\Builder;
 
 // One row: the lock every event write takes, and the newest event id.

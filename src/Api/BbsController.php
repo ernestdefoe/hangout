@@ -17,7 +17,7 @@ use Psr\Http\Message\ServerRequestInterface;
  * TCZ's BBS, as the Lobby's notice board.
  *   GET    /api/hangout/bbs[?topic=id]  topics, and a topic's newest notes
  *   POST   /api/hangout/bbs             {topic, subject, body}
- *   POST   /api/hangout/bbs {delete: id}  your own note (staff: any)
+ *   POST   /api/hangout/bbs {delete: id}  your own note (staff: any).
  */
 class BbsController extends Controller
 {
