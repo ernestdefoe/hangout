@@ -1,8 +1,8 @@
 import app from 'flarum/forum/app';
 import { extend } from 'flarum/common/extend';
 import LinkButton from 'flarum/common/components/LinkButton';
-import Notification from 'flarum/forum/components/Notification';
-import username from 'flarum/common/helpers/username';
+
+export { default as extend } from './extend';
 
 /*
  * forum.js is loaded on every page, so it only adds the route, the nav link
@@ -10,30 +10,7 @@ import username from 'flarum/common/helpers/username';
  * command bar) is one chunk, fetched the first time someone opens it.
  */
 
-class MailNotification extends Notification {
-  icon() {
-    return 'fas fa-envelope';
-  }
-  href() {
-    return app.route('hangout') + '?tab=mail';
-  }
-  content() {
-    const from = (this.attrs.notification as any).fromUser();
-    return app.translator.trans('ernestdefoe-hangout.forum.notification.mail', { username: from ? username(from) : '' });
-  }
-  excerpt() {
-    return null;
-  }
-}
-
 app.initializers.add('ernestdefoe/hangout', () => {
-  app.routes['hangout'] = {
-    path: '/hangout',
-    component: () => import('./world').then(async (w) => (await w.loadCore(), { default: w.HangoutPage })),
-  };
-
-  app.notificationComponents.hangoutMail = MailNotification;
-
   // String form: IndexSidebar is lazy in Flarum 2, so an imported copy is never the one rendered.
   extend('flarum/forum/components/IndexSidebar', 'navItems', function (items: any) {
     if (!app.forum.attribute('hangoutCanView') || !app.forum.attribute('hangoutNav')) return;
