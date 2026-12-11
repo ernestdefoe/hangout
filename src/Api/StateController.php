@@ -11,6 +11,8 @@ use ErnestDefoe\Hangout\Settings;
 use ErnestDefoe\Hangout\Social;
 use ErnestDefoe\Hangout\World;
 use Flarum\User\User;
+use Illuminate\Contracts\Container\Container;
+use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Arr;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -28,6 +30,8 @@ class StateController extends Controller
         private readonly Settings $settings,
         private readonly Social $social,
         private readonly Moderation $moderation,
+        private readonly ConnectionInterface $db,
+        private readonly Container $container,
     ) {
     }
 
@@ -73,14 +77,14 @@ class StateController extends Controller
             'friends' => $talk ? $this->social->ids((int) $actor->id, 'friend') : [],
             'enemies' => $talk ? $this->social->ids((int) $actor->id, 'enemy') : [],
             'mail' => $talk ? $this->social->unread((int) $actor->id) : 0,
-            'push' => class_exists(\Pusher\Pusher::class) && resolve('container')->bound(\Pusher\Pusher::class),
+            'push' => class_exists(\Pusher\Pusher::class) && $this->container->bound(\Pusher\Pusher::class),
         ];
     }
 
     /** @return array<int, array<string, mixed>> */
     private function roomList(): array
     {
-        $counts = resolve('db')->table('hangout_presence')->where('invisible', false)->selectRaw('room_id, count(*) as c')->groupBy('room_id')->pluck('c', 'room_id')->all();
+        $counts = $this->db->table('hangout_presence')->where('invisible', false)->selectRaw('room_id, count(*) as c')->groupBy('room_id')->pluck('c', 'room_id')->all();
 
         $out = [];
         foreach ($this->world->rooms() as $r) {
