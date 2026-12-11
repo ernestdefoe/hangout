@@ -26,3 +26,7 @@
 - PHPStan: `DB_DRIVER=mysql DB_DATABASE=hangout_test DB_USERNAME=root DB_PASSWORD= FLARUM_TEST_TMP_DIR_LOCAL=./tmp vendor/bin/phpstan analyse`.
 - `cd js && npm ci && npm run build && npm run format-check && npm run check-typings`.
 - Browser checks and screenshots: `~/github/scopes/hangout/` (`shot.mjs`, `scene.mjs`, `api.mjs`) against https://hangoutdev.test.
+
+## Follow-ups
+
+- **1.2.3: log relay failures that aren't refusals.** `Outside::deliver` catches every `\Throwable` and answers "refused", so when ramon/chat 0.5.0 moved its direct-conversation route (1.2.2) the 404 showed up only as members being "refused". A route-not-found, a 404 or a 5xx from Chat/Messages/Parley is our problem, not the member's: log it as an error (logger injected) and keep "refused" for the target's own 403/422 answers. (Command Center, 2026-12-11.)
