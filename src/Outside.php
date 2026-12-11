@@ -175,7 +175,9 @@ final class Outside
     private function chat(User $from, User $to, string $body): ?int
     {
         $client = $this->client($from);
-        $started = json_decode((string) $client->withBody(['data' => ['attributes' => ['userIds' => [(int) $to->id]]]])->post('/chat/direct')->getBody(), true);
+        // 0.5 moved "start a direct conversation" from its own controller onto the channel resource.
+        $path = class_exists('Ramon\\Chat\\Api\\Controller\\StartDirectController') ? '/chat/direct' : '/chat-channels/direct';
+        $started = json_decode((string) $client->withBody(['data' => ['attributes' => ['userIds' => [(int) $to->id]]]])->post($path)->getBody(), true);
         $channel = (int) ($started['data']['id'] ?? 0);
         if (! $channel) {
             return null;
