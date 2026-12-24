@@ -104,7 +104,7 @@ html:not(#x-hi) .HangoutName {
   &-badge { margin-inline-start: 6px; padding: 0 6px; border-radius: 999px; background: var(--primary-color); color: var(--button-primary-color, #fff); font-size: 11px; }
 }
 .HangoutLog {
-  height: 380px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 3px;
+  height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px;
   font-size: 13px; line-height: 1.45; color: var(--text-color); overflow-wrap: anywhere;
   > div:first-child { margin-top: auto; }
 }
@@ -241,6 +241,8 @@ html:not(#x-hi) .HangoutDoor {
 }
 .HangoutBoard .HangoutBoard-meta .HangoutLinkButton { margin-inline-start: 8px; }
 .HangoutLog > .HangoutMail:first-child { margin-top: 0; }
+// Set by HangoutPage while the log has more lines than it shows.
+.HangoutLog[data-overflows] { overscroll-behavior: contain; }
 
 // Phones: nothing scrolls behind the pinned Hangout.
 @media (max-width: 767.98px) {

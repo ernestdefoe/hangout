@@ -304,6 +304,9 @@ export default class HangoutPage extends Page {
   scrollLog(force = false) {
     const log = document.querySelector<HTMLElement>('.HangoutLog');
     if (!log) return;
+    // Only a log with more lines than it shows keeps a scroll to itself, so reading to the newest line does not
+    // carry the page away. A short one passes it on: Chrome stopped the page even under an empty log.
+    log.toggleAttribute('data-overflows', log.scrollHeight > log.clientHeight);
     const near = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
     if (force || near) log.scrollTop = log.scrollHeight;
   }
